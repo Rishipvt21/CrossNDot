@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Explore Cross’N Dot services through five concept projects, from production to brand design and digital marketing.">
+  <title>Services — Cross’N Dot</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="services.css">
+  <script defer src="services.js"></script>
+</head>
+<body class="showcase">
+  <header class="header">
+    <a class="brand" href="index.html" aria-label="Cross N Dot home"><span class="brand-mark"><i></i><b></b></span>cross<span class="brand-n">’n</span>dot<span class="period">.</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span>+</span></button>
+    <nav id="navigation" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="services.html" aria-current="page">Services</a>
+      <a href="index.html#about">Studio</a>
+      <a class="nav-cta" href="index.html#contact">Start a project</a>
+    </nav>
+  </header>
+  <main class="gallery" aria-roledescription="carousel" aria-label="Creative services">
+    <h1 class="visually-hidden">Services</h1>
+    <div class="viewport">
+      <div class="track"></div>
+      <noscript><a href="index.html#services">Read about our services</a></noscript>
+    </div>
+    <div class="toolbar">
+      <span class="hint"><i aria-hidden="true"></i><span>Scroll to explore</span></span>
+      <div class="controls">
+        <button id="prev" aria-label="Previous service">Prev</button>
+        <span id="position" aria-hidden="true"><strong></strong> / <span></span></span>
+        <button id="next" aria-label="Next service">Next</button>
+      </div>
+      <button class="open-index" aria-haspopup="dialog"><i aria-hidden="true"></i>Index</button>
+    </div>
+    <p class="visually-hidden" id="announce" aria-live="polite" aria-atomic="true"></p>
+  </main>
+  <dialog id="index-panel" aria-labelledby="index-heading">
+    <div class="panel-head"><h2 id="index-heading">Services<span class="period">.</span></h2><button class="dismiss" aria-label="Close index">×</button></div>
+    <div class="index-list"></div>
+  </dialog>
+  <dialog id="project-panel" aria-labelledby="detail-title">
+    <button class="dismiss" aria-label="Close details">×</button>
+    <div class="media"></div>
+    <div class="panel-text">
+      <p class="eyebrow"></p>
+      <h2 id="detail-title"></h2>
+      <p id="description"></p>
+      <a class="button light" href="index.html#contact">Start a project</a>
+    </div>
+  </dialog>
+</body>
+</html>

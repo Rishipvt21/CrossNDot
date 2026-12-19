@@ -1,0 +1,108 @@
+.showcase {
+  --surface:#101010;
+  --muted:#aaa9a6;
+  background:var(--surface);
+  color:var(--paper);
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  overscroll-behavior:none;
+}
+.showcase .header {position:relative;background:var(--surface);border:0;padding:clamp(16px,3.6vh,50px) 4.5%}
+.showcase .brand {font-size:clamp(29px,2.65vw,44px)}
+.showcase .nav-cta,.showcase .menu-toggle {border-color:#ffffff70;color:inherit}
+.showcase .nav-cta:hover {border-color:var(--accent)}
+.showcase [aria-current] {color:var(--accent)}
+.showcase button {color:inherit;background:transparent;border:0;padding:0}
+.showcase .menu-toggle {border:1px solid #ffffff70;padding:8px 14px}
+.visually-hidden {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.gallery {display:flex;min-height:0;flex:1;flex-direction:column}
+.viewport {isolation:isolate;overflow:hidden;position:relative;flex:1;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+.track {position:absolute;inset:0;perspective:160vw;display:grid;place-items:center;cursor:grab}
+.track.dragging {cursor:grabbing}
+.frame {
+  position:absolute;
+  width:min(73vw,129vh);
+  height:min(93%,46vw);
+  overflow:hidden;
+  border-radius:8px;
+  background:#252525;
+  transform-origin:center;
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.frame[hidden] {display:none}
+.frame img {height:100%;width:100%;object-fit:cover;display:block;pointer-events:none;will-change:transform}
+.frame::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#000a,transparent 42%),linear-gradient(55deg,#0004,transparent 50%)}
+.frame:not(.current) {cursor:pointer}
+.frame:not(.current) .caption {visibility:hidden}
+.caption {position:absolute;inset:auto 4.8% 7%;z-index:1;display:flex;align-items:end;justify-content:space-between;gap:14px}
+.caption small {display:block;text-transform:uppercase;font-size:clamp(.75rem,1vw,1rem);letter-spacing:.13em;font-weight:600;margin:0 0 12px 3px}
+.caption h2 {line-height:.99;margin:0;font-size:clamp(46px,6.3vw,114px);letter-spacing:-.075em;text-shadow:0 1px 10px #0001}
+.showcase .more,.showcase .dismiss {flex-shrink:0;border:1px solid #ffffffa0;border-radius:50%;display:grid;place-items:center;width:clamp(46px,4.7vw,74px);aspect-ratio:1;background:#1010102b;transition:background .24s,color .24s}
+.more::before,.more::after {grid-area:1/1;content:"";width:40%;height:2px;background:currentColor}
+.more::after {transform:rotate(90deg)}
+.showcase .more:hover,.showcase .dismiss:hover {background:var(--paper);color:var(--ink)}
+.toolbar {padding:clamp(12px,2.8vh,36px) 4.5% max(env(safe-area-inset-bottom),3.2vh);display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:16px;font-size:1rem}
+.hint,.open-index,.controls {display:flex;align-items:center;gap:12px}
+.hint {color:var(--muted);font-size:.94rem}
+.hint i {width:16px;height:24px;border:1.5px solid currentColor;border-radius:12px;display:flex;justify-content:center;padding:4px 0}
+.hint i::before {content:"";width:2px;height:5px;border-radius:2px;background:var(--accent);animation:wheel 2.2s infinite ease-in-out}
+@keyframes wheel {0%,20% {transform:translateY(0)} 70%,100% {transform:translateY(6px);opacity:0}}
+.controls {gap:clamp(10px,2.1vw,32px)}
+#position {font-variant-numeric:tabular-nums;color:var(--muted);word-spacing:5px;font-size:.95rem}
+#position strong {color:var(--paper);font-weight:600}
+.showcase .toolbar button {padding:10px 0;min-width:46px;min-height:44px}
+.showcase .toolbar button:hover,.showcase .index-list button:hover {color:var(--accent)}
+.open-index {justify-self:end}
+.open-index i {width:15px;height:15px;display:grid;grid-template-columns:6px 6px;gap:3px;background:linear-gradient(currentColor,currentColor) top left/6px 6px repeat-y,linear-gradient(currentColor,currentColor) top right/6px 6px repeat-y;background-repeat:space space}
+.showcase dialog {background:#1b1b1b;color:var(--paper);border-radius:10px;max-height:90dvh;overscroll-behavior:contain}
+.showcase dialog::backdrop {background:#000b;backdrop-filter:blur(10px)}
+.showcase .dismiss {position:absolute;right:18px;top:18px;z-index:1;width:44px;font-size:28px;line-height:1;background:#141414ab}
+#index-panel {padding:clamp(20px,4vw,46px);width:min(680px,92%)}
+.panel-head h2,#detail-title {font-size:clamp(38px,5vw,64px);margin-bottom:22px}
+.index-list button {width:100%;display:flex;gap:20px;align-items:center;border-top:1px solid #fff3;padding:14px 0;font-size:clamp(18px,2vw,26px);letter-spacing:-.04em;text-align:left}
+.index-list img {width:19%;aspect-ratio:1.65;object-fit:cover;border-radius:3px}
+.media img,.media video {display:block;width:100%;max-height:44dvh;object-fit:cover}
+.media video {object-fit:contain;background:#000}
+.panel-text {padding:clamp(22px,4vw,40px)}
+.panel-text .eyebrow {color:#c2c1bf;margin-bottom:14px}
+.panel-text .light:hover {background:var(--accent)}
+@media (max-width:800px){
+  .showcase .header nav {background:var(--surface);border-bottom:1px solid #ffffff45}
+  .frame {width:82vw;height:min(94%,105vw)}
+  .track {perspective:230vw}
+  .caption {bottom:6%;inset-inline:6%}
+  .caption h2 {font-size:clamp(36px,7.6vw,61px);line-height:1.03}
+  .caption small {font-size:.75rem;letter-spacing:.09em;margin-left:1px}
+  .hint i {display:none}
+}
+@media (max-width:600px) {
+  .showcase .header {padding:20px 5%}
+  .frame {width:84vw;height:95%}
+  .caption {display:block;bottom:5%}
+  .caption h2 {font-size:clamp(34px,10vw,57px)}
+  .showcase .more {position:absolute;bottom:calc(100% + 15px);width:42px}
+  .toolbar {padding:10px 6% max(env(safe-area-inset-bottom),18px);grid-template-columns:auto 1fr;gap:6px}
+  .controls {grid-column:1;grid-row:1;gap:18px}
+  .open-index {grid-column:2;grid-row:1;gap:8px}
+  .hint {grid-column:1/-1;grid-row:2;justify-content:center;font-size:.875rem}
+  .showcase .header .brand {font-size:28px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .showcase .header {padding-block:6px}
+  .frame {width:min(70vw,127vh);height:95%}
+  .toolbar {padding-block:2px}
+  .caption h2 {font-size:clamp(24px,7.8vh,42px)}
+  .caption small {margin-bottom:3px}
+  .showcase .more {position:static;width:40px}
+  .caption {display:flex}
+  .hint {display:none}
+  .controls {grid-column:2}
+  .open-index {grid-column:3}
+}
+@media (min-width:801px) and (max-aspect-ratio: 11/10) {
+  .frame {width:81vw;height:min(93%,86vw)}
+}
